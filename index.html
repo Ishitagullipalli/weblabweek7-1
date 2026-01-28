@@ -1,0 +1,148 @@
+
+<html>
+<head>
+    <title>Registration form</title>
+    <style>
+        body{
+            font-family: helvetica, sans-serif;
+            background-color: #f4f4f4;
+        }
+        .container{
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        h2{
+            text-align: center;
+        }
+        input[type="text"],
+        input[type="password"],
+        input[type="email"]{
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        .gender{
+            margin: 10px 0;
+        }
+        .error {
+            color: red;
+            font-size: 0.9em;
+        }
+        button {
+            padding: 10px;
+            border: none;
+            width: 100%;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #6c6e37;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Registration Form</h2>
+        <form id="regform" onsubmit="return validateForm()">
+            <label>Name</label>
+            <input type="text" id="name" >
+            <div class="error" id="nameError"></div>
+
+            <label>Email</label>
+            <input type="email" id="email" >
+            <div class="error" id="emailError"></div>
+
+            <label>Password</label>
+            <input type="password" id="password" >
+            <div class="error" id="passwordError"></div>
+
+            <label>Confirm Password</label>
+            <input type="password" id="confirmPassword" >
+            <div class="error" id="confirmPasswordError"></div>
+
+            <label>Phone Number</label>
+            <input type="text" id="phone" >
+            <div class="error" id="phoneError"></div>
+
+            <div class="gender">
+                <label>Gender</label><br>
+                <input type="radio" name="gender" value="male"> Male
+                <input type="radio" name="gender" value="female"> Female
+                <input type="radio" name="gender" value="other"> Other
+            </div>
+            
+            <div class="terms">
+                <input type="checkbox" id="terms"> I accept the terms and conditions
+            </div>
+            <div class="error" id="termsError"></div>
+            <button type="submit">Register</button>
+        </form>
+    </div>
+
+    <script>
+        function validateForm() {
+            var isValid = true;
+
+            var name = document.getElementById("name").value.trim();
+            var email = document.getElementById("email").value.trim();
+            var password = document.getElementById("password").value;
+            var confirmPassword = document.getElementById("confirmPassword").value;
+            var phone = document.getElementById("phone").value.trim();
+            var genderElements = document.getElementsByName("gender");
+
+            document.getElementById("nameError").innerText = "";
+            document.getElementById("emailError").innerText = "";
+            document.getElementById("passwordError").innerText = "";
+            document.getElementById("confirmPasswordError").innerText = "";
+            document.getElementById("phoneError").innerText = "";
+
+            if (name === "") {
+                document.getElementById("nameError").innerText = "Name is required";
+                isValid = false;
+            } else if (name.length < 3) {
+                document.getElementById("nameError").innerText = "Name must have at least 3 letters";
+                isValid = false;
+            }
+
+            let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/i;
+            if (email === "") {
+                document.getElementById("emailError").innerText = "Email is required";
+                isValid = false;
+            } else if (!emailPattern.test(email)) {
+                document.getElementById("emailError").innerText = "Enter a valid email address";
+                isValid = false;
+            }
+
+            if (password === "") {
+                document.getElementById("passwordError").innerText = "Password is required";
+                isValid = false;
+            } else if (password.length < 8) {
+                document.getElementById("passwordError").innerText = "Password must be at least 8 characters";
+                isValid = false;
+            }
+
+            if (confirmPassword !== password) {
+                document.getElementById("confirmPasswordError").innerText = "Passwords do not match";
+                isValid = false;
+            }
+
+            let phonePattern = /^[0-9]{10}$/;
+            if (phone === "") {
+                document.getElementById("phoneError").innerText = "Phone number is required";
+                isValid = false;
+            }
+            if (isValid) {
+                alert("Form submitted successfully!");
+            }
+            if(!terms){
+                document.getElementById("termsError").innerText = "You must accept the terms and conditions";
+                isValid = false;
+            }
+            return isValid;
+        }
+    </script>
+    </body>
+</html>
